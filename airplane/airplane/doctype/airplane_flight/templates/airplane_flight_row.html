@@ -1,0 +1,21 @@
+<div class="max-w-md mx-auto my-4 p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition">
+    <h3 class="text-lg font-bold mb-2 text-gray-800">{{ doc.source_airport }} → {{ doc.destination_airport }}</h3>
+
+    <p class="text-sm text-gray-600 mb-1">Date: {{ doc.date_of_departure }}</p>
+    <p class="text-sm text-gray-600 mb-1">Time: {{ doc.time_of_departure }}</p>
+    <p class="text-sm text-gray-600 mb-2">
+        Duration: 
+        {% set total_seconds = doc.duration | int %}
+        {% set hours = (total_seconds // 3600) %}
+        {% set minutes = ((total_seconds % 3600) // 60) %}
+        {{ hours }}h {{ minutes }}m
+    </p>
+	<p class="text-sm text-gray-600 mb-1">
+		Airline: {{ frappe.db.get_value("Airplane", doc.airplane, "airline") }}
+	</p>	
+
+    <a href="/{{ doc.route }}" 
+       class="inline-block bg-blue-600 text-black text-sm font-semibold px-4 py-2 rounded-md shadow hover:bg-blue-700 transition">
+       View Flight
+    </a>
+</div>

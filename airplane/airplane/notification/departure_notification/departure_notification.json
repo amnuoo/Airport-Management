@@ -1,0 +1,31 @@
+{
+ "attach_print": 0,
+ "channel": "System Notification",
+ "condition": "doc.status == \"Scheduled\"",
+ "creation": "2025-10-23 18:06:50.870604",
+ "date_changed": "date_of_departure",
+ "days_in_advance": 1,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Airplane Flight",
+ "enabled": 1,
+ "event": "Days Before",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Flight {{ doc.name }} ({{ doc.source_airport }} \u2192 {{ doc.destination_airport }}) \r\nis scheduled to depart in 24 hours \u2014 on {{ doc.date_of_departure }} at {{ doc.time_of_departure }}.\r\n",
+ "message_type": "Markdown",
+ "modified": "2025-10-23 18:06:50.870604",
+ "modified_by": "Administrator",
+ "module": "Airplane",
+ "name": "Departure Notification",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner",
+   "receiver_by_role": "System Manager"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "subject": "Departs in 24 hours!"
+}

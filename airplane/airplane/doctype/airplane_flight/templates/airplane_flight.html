@@ -1,0 +1,44 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="max-w-xl mx-auto my-6 p-6 bg-white rounded-2xl shadow-lg">
+    <h1 class="text-lg font-bold mb-3 text-left">{{ doc.airplane }}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+        <div>
+            <p class="text-gray-500 font-semibold">From:{{ doc.source_airport }}</p>
+        </div>
+        <div>
+            <p class="text-gray-500 font-semibold">To:{{ doc.destination_airport }}</p>
+        </div>
+        <div>
+            <p class="text-gray-500 font-semibold">Date:{{ doc.date_of_departure }}</p>
+        </div>
+        <div>
+            <p class="text-gray-500 font-semibold">Time:{{ doc.time_of_departure }}</p>
+        </div>
+        <div>
+            <p class="text-gray-500 font-semibold">
+                Duration: 
+                {% set total_seconds = doc.duration | int %}
+                {% set hours = (total_seconds // 3600) %}
+                {% set minutes = ((total_seconds % 3600) // 60) %}
+                {{ hours }}h {{ minutes }}m
+            </p>            
+        </div>
+        <div>
+            <p class="text-gray-500 font-semibold">Status:{{ doc.status }}</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/book-ticket?flight={{ doc.name }}"
+        class="inline-block bg-white text-black text-sm font-semibold px-4 py-2 rounded-md shadow hover:bg-green-700 transition">
+        Book Ticket
+     </a>
+     
+    </div>
+</div>
+
+{% endblock %}

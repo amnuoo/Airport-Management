@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "prompt",
+ "creation": "2025-10-21 15:58:44.668100",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "add_ons_section",
+  "select_add_ons"
+ ],
+ "fields": [
+  {
+   "fieldname": "add_ons_section",
+   "fieldtype": "Section Break",
+   "label": "Add ons"
+  },
+  {
+   "fieldname": "select_add_ons",
+   "fieldtype": "Select",
+   "label": "Select Add ons",
+   "options": "Headphones\nMeals\nSleep Mask\nWifi\nLounge Access\nExtra Baggage\nExtra Legroom"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-27 15:59:37.434137",
+ "modified_by": "Administrator",
+ "module": "Airplane",
+ "name": "Airplane Ticket Add-on Type",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
